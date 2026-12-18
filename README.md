@@ -16,3 +16,21 @@ Không gian giới thiệu cá nhân và tổng hợp các dự án về web, �
 - **Website**: [thanhduynt06.vercel.app](https://thanhduynt06.vercel.app/)
 - **GitHub**: https://github.com/ThanhDuy-2006
 - **Email**: nguyenthanhduy.mhd@gmail.com
+
+## Phát triển và kiểm tra
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run check` chạy ESLint, kiểm tra định dạng, build và kiểm thử Playwright.
+Máy Windows dùng Chrome đã cài; CI cài Chromium trước khi chạy E2E. Nếu chưa có browser trên máy khác, chạy `npx playwright install chromium` và điều chỉnh `channel` trong cấu hình khi cần.
+
+- Gói 3D được tải riêng sau khi intro kết thúc; giao diện, bộ lọc và dialog không phụ thuộc việc tải xong Three.js.
+- Mobile giảm độ phân giải render, hạn chế chuyển động nền và tần suất render lúc nghỉ. Cảnh dừng khi ra ngoài vùng nhìn hoặc tab bị ẩn.
+- Dialog chi tiết hỗ trợ Tab/Shift+Tab, Escape, chặn tương tác nền và trả focus về nút mở.
+- PhoneStore có liên kết video lấy từ repo; TCP Chat và GameHub hiển thị sơ đồ có sẵn, được ghi nhãn riêng.
+- Workflow chặn triển khai GitHub Pages nếu lint, định dạng, build hoặc E2E thất bại; lưu trace/ảnh kiểm thử khi có lỗi.
+
+Chưa có benchmark trên điện thoại thật; kích thước bundle không thay thế phép đo thời gian tải hoặc FPS.

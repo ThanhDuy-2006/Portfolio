@@ -1,10 +1,18 @@
-import { createWorkspace } from './badge.js';
 import { installIcons, icon, techIcon } from './icons.js';
 import { initMusicPlayer } from './music.js';
 import { initPreloader } from './preloader.js';
 
 installIcons();
-initPreloader();
+try {
+  initPreloader();
+} catch {
+  const el = document.querySelector('#page-loader');
+  if (el) {
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+  }
+  document.documentElement.classList.remove('page-intro-active', 'js-loader-active');
+}
 
 const media = matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton = document.querySelector('#motion');
@@ -39,11 +47,7 @@ if (navToggle && header) {
 }
 
 const roleRotator = document.querySelector('#hero-rotator');
-const rolePhrases = [
-  'xây dựng & khám phá.',
-  'làm sản phẩm từ ý tưởng.',
-  'tìm hiểu hệ thống & bảo mật.'
-];
+const rolePhrases = ['xây dựng & khám phá.', 'làm sản phẩm từ ý tưởng.', 'tìm hiểu hệ thống & bảo mật.'];
 let roleIndex = 0;
 
 if (roleRotator) {
@@ -76,10 +80,14 @@ if (portraitArea) {
     updatePortraitPointer(event);
   });
 
-  portraitArea.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-    updatePortraitPointer(event);
-  }, { passive: true });
+  portraitArea.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch') return;
+      updatePortraitPointer(event);
+    },
+    { passive: true }
+  );
 
   portraitArea.addEventListener('pointerleave', () => {
     portraitArea.classList.remove('is-hovering');
@@ -109,7 +117,10 @@ function updateJourneyPath() {
     return;
   }
   const rect = journeySection.getBoundingClientRect();
-  const progress = Math.max(0, Math.min(1, (innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.35)));
+  const progress = Math.max(
+    0,
+    Math.min(1, (innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.35))
+  );
   const offset = Math.round(totalLen * (1 - progress));
   journeyPath.style.setProperty('--journey-offset', String(offset));
 }
@@ -138,6 +149,7 @@ const projects = [
   },
   {
     name: 'webphonestore',
+    demo: 'https://drive.google.com/file/d/1uIfQ576LbVfiJo2boxZ589mqwNXOFxkL/view',
     title: 'PhoneStore',
     type: 'Web',
     year: '2024',
@@ -183,6 +195,9 @@ const projects = [
   },
   {
     name: 'Lap-trinh-ung-dung-Chat-GUI-via-TCP',
+    image: encodeURI(raw + 'Lap-trinh-ung-dung-Chat-GUI-via-TCP/main/Extra/Diagrams/1. UC- Tổng quát.png'),
+    imageAlt: 'Sơ đồ use case tổng quát của dự án TCP Chat',
+    imageLabel: 'Sơ đồ trong repo',
     title: 'TCP Chat',
     type: 'Desktop',
     year: '2024',
@@ -198,6 +213,9 @@ const projects = [
   },
   {
     name: 'GameHub',
+    image: raw + 'GameHub/main/docs/Dg/UseCaseTongThe.svg',
+    imageAlt: 'Sơ đồ use case tổng thể của dự án GameHub',
+    imageLabel: 'Sơ đồ trong repo',
     title: 'GameHub',
     type: 'Khác',
     year: '2024',
@@ -239,6 +257,7 @@ const modalDesc = document.querySelector('#modal-desc');
 const modalHighlights = document.querySelector('#modal-highlights');
 const modalTags = document.querySelector('#modal-tags');
 const modalRepo = document.querySelector('#modal-repo');
+const modalDemo = document.querySelector('#modal-demo');
 const modalClose = document.querySelector('#modal-close');
 let lastFocusedBeforeModal = null;
 
@@ -263,34 +282,48 @@ function openModal(project, indexLabel) {
     })
   );
   modalRepo.href = github + project.name;
+  modalDemo.hidden = !project.demo;
+  if (project.demo) modalDemo.href = project.demo;
+  else modalDemo.removeAttribute('href');
   modalMedia.innerHTML = `<div class="art-fallback">${project.art}<small>${project.type.toUpperCase()} / THANH DUY</small></div>`;
   if (project.image) {
     const img = new Image();
-    img.alt = `Giao diện ${project.title}`;
+    img.alt = project.imageAlt || `Giao diện ${project.title}`;
     img.src = project.image;
     img.addEventListener('error', () => img.remove());
     modalMedia.append(img);
   }
-  modal.hidden = false;
+  modal.showModal();
   document.body.style.overflow = 'hidden';
   modalClose?.focus();
 }
 
 function closeModal() {
-  if (!modal || modal.hidden) return;
-  modal.hidden = true;
-  document.body.style.overflow = '';
-  lastFocusedBeforeModal?.focus();
+  if (modal?.open) modal.close();
 }
 
 if (modal) {
-  modal.addEventListener('click', (event) => {
-    if (event.target.hasAttribute('data-modal-close') || event.target === modalClose) {
-      closeModal();
+  modal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const controls = [...modal.querySelectorAll('button:not([disabled]), a[href]')].filter(
+      (element) => element.getClientRects().length > 0
+    );
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
     }
   });
-  addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !modal.hidden) {
+  modal.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    lastFocusedBeforeModal?.focus();
+  });
+  modal.addEventListener('click', (event) => {
+    if (event.target.closest('[data-modal-close], #modal-close')) {
       closeModal();
     }
   });
@@ -307,6 +340,7 @@ function render(filter = 'Tất cả') {
       article.innerHTML = `
         <div class="project-art">
           <div class="art-fallback">${p.art}<small>${p.type.toUpperCase()} / THANH DUY</small></div>
+          ${p.imageLabel ? `<span class="image-label">${p.imageLabel}</span>` : ''}
         </div>
         <div class="project-body">
           <div class="project-meta">${indexLabel} / ${p.type.toUpperCase()}${isFeatured ? ' · FEATURED' : ''}</div>
@@ -321,17 +355,19 @@ function render(filter = 'Tất cả') {
       `;
       if (p.image) {
         const img = new Image();
-        img.alt = `Giao diện ${p.title}`;
+        img.alt = p.imageAlt || `Giao diện ${p.title}`;
         img.loading = 'lazy';
         img.src = p.image;
         img.addEventListener('error', () => img.remove());
         article.querySelector('.project-art').append(img);
+        if (p.imageLabel) article.querySelector('.project-art').classList.add('project-art--diagram');
       }
       article.querySelector('.detail-btn').addEventListener('click', () => openModal(p, indexLabel));
       return article;
     })
   );
-  document.querySelector('.results').textContent = `${String(visible.length).padStart(2, '0')} DỰ ÁN / ${filter.toUpperCase()}`;
+  document.querySelector('.results').textContent =
+    `${String(visible.length).padStart(2, '0')} DỰ ÁN / ${filter.toUpperCase()}`;
 }
 
 for (const category of ['Tất cả', 'Web', 'Desktop', 'Security', 'Cloud', 'Khác']) {
@@ -371,17 +407,37 @@ motionButton.addEventListener('click', () => {
 });
 media.addEventListener('change', applyMotion);
 
-try {
-  workspace = createWorkspace(document.querySelector('#scene'));
-  applyMotion();
-} catch (error) {
-  console.warn('3D workspace unavailable:', error);
-  document.documentElement.classList.add('no-webgl');
-  document.querySelector('#scene-status').textContent = 'CHẾ ĐỘ ẢNH TĨNH';
-  motionButton.hidden = true;
+async function loadWorkspace() {
+  try {
+    const { createWorkspace } = await import('./badge.js');
+    workspace = createWorkspace(document.querySelector('#scene'));
+    applyMotion();
+  } catch (error) {
+    console.warn('3D workspace unavailable:', error);
+    document.documentElement.classList.add('no-webgl');
+    document.querySelector('#scene-status').textContent = 'CHẾ ĐỘ ẢNH TĨNH';
+    motionButton.hidden = true;
+  }
+}
+applyMotion();
+
+const loader = document.querySelector('#page-loader');
+function scheduleWorkspace() {
+  if ('requestIdleCallback' in window) requestIdleCallback(loadWorkspace, { timeout: 1000 });
+  else setTimeout(loadWorkspace, 0);
+}
+if (!loader || loader.hidden) scheduleWorkspace();
+else {
+  const loaderObserver = new MutationObserver(() => {
+    if (!loader.hidden) return;
+    loaderObserver.disconnect();
+    scheduleWorkspace();
+  });
+  loaderObserver.observe(loader, { attributes: true, attributeFilter: ['hidden'] });
 }
 
-const glowSelector = '.project, .tags span, .filters button, .button, .text-link, .all-github, .tech-node, .socials a';
+const glowSelector =
+  '.project, .tags span, .filters button, .button, .text-link, .all-github, .tech-node, .socials a';
 document.addEventListener(
   'pointermove',
   (event) => {

@@ -21,10 +21,9 @@ const TRACKS = [
     ],
     bassRoots: [36, 43, 45, 41],
     leadPattern: [
-      72, 0, 76, 0, 79, 0, 76, 74, 72, 0, 74, 76, 0, 79, 76, 0,
-      74, 0, 79, 0, 83, 0, 79, 76, 74, 0, 76, 74, 71, 0, 74, 0,
-      72, 0, 76, 0, 81, 0, 79, 76, 72, 0, 74, 76, 0, 79, 76, 0,
-      77, 0, 81, 0, 84, 0, 81, 79, 77, 0, 76, 74, 72, 0, 76, 0
+      72, 0, 76, 0, 79, 0, 76, 74, 72, 0, 74, 76, 0, 79, 76, 0, 74, 0, 79, 0, 83, 0, 79, 76, 74, 0, 76, 74,
+      71, 0, 74, 0, 72, 0, 76, 0, 81, 0, 79, 76, 72, 0, 74, 76, 0, 79, 76, 0, 77, 0, 81, 0, 84, 0, 81, 79, 77,
+      0, 76, 74, 72, 0, 76, 0
     ]
   },
   {
@@ -45,10 +44,8 @@ const TRACKS = [
     ],
     bassRoots: [48, 45, 41, 43],
     leadPattern: [
-      76, 0, 79, 83, 0, 79, 76, 0,
-      72, 0, 76, 79, 0, 74, 72, 0,
-      69, 0, 72, 76, 0, 79, 76, 0,
-      74, 0, 71, 74, 0, 79, 74, 0
+      76, 0, 79, 83, 0, 79, 76, 0, 72, 0, 76, 79, 0, 74, 72, 0, 69, 0, 72, 76, 0, 79, 76, 0, 74, 0, 71, 74, 0,
+      79, 74, 0
     ]
   },
   {
@@ -70,10 +67,8 @@ const TRACKS = [
     bassRoots: [38, 37, 35, 43],
     arpOffsets: [0, 1, 2, 3, 2, 1, 3, 2],
     leadPattern: [
-      74, 0, 78, 0, 81, 0, 85, 81,
-      76, 0, 81, 0, 85, 0, 88, 85,
-      74, 0, 78, 81, 83, 0, 81, 78,
-      79, 0, 83, 0, 86, 0, 90, 86
+      74, 0, 78, 0, 81, 0, 85, 81, 76, 0, 81, 0, 85, 0, 88, 85, 74, 0, 78, 81, 83, 0, 81, 78, 79, 0, 83, 0,
+      86, 0, 90, 86
     ]
   }
 ];
@@ -349,7 +344,6 @@ export function initMusicPlayer() {
     const stepSec = track.stepMs / 1000;
 
     if (track.id === 'neon-pulse') {
-
       const chordIdx = Math.floor(step / 16) % track.chords.length;
       const barStep = step % 16;
 
@@ -373,7 +367,6 @@ export function initMusicPlayer() {
         playMelodicVoice(now, mtof(leadMidi), stepSec * 2.2, 'triangle', 0.13, 0.55);
       }
     } else if (track.id === 'cloud-breeze') {
-
       const chordIdx = Math.floor(step / 8) % track.chords.length;
       const barStep = step % 8;
 
@@ -397,7 +390,6 @@ export function initMusicPlayer() {
         playMelodicVoice(now, mtof(kalimbaMidi), stepSec * 2.4, 'sine', 0.11, 0.6);
       }
     } else {
-
       const chordIdx = Math.floor(step / 8) % track.chords.length;
       const barStep = step % 8;
       const chord = track.chords[chordIdx];

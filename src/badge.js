@@ -14,7 +14,7 @@ function createCardNormalMap() {
     const streak = Math.sin(y * 0.7) * 6;
     for (let x = 0; x < size; x++) {
       const idx = (y * size + x) * 4;
-      const noise = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1);
+      const noise = (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
       const grain = (noise - 0.5) * 14;
       data[idx] = Math.max(0, Math.min(255, 128 + grain));
       data[idx + 1] = Math.max(0, Math.min(255, 128 + streak + grain * 0.5));
@@ -348,7 +348,7 @@ export function createWorkspace(container) {
     fctx.fillText('UTH · IT', 666, 102);
     fctx.textAlign = 'left';
 
-    fctx.font = '800 84px "Sora", sans-serif';
+    fctx.font = '800 84px "Be Vietnam Pro", sans-serif';
     fctx.fillStyle = '#f1f7f5';
     fctx.fillText('THANH', 50, 196);
     fctx.fillStyle = '#00e5c3';
@@ -369,7 +369,7 @@ export function createWorkspace(container) {
       fctx.fillStyle = '#132820';
       fctx.fillRect(52, 316, 616, 488);
       fctx.fillStyle = '#00e5c3';
-      fctx.font = '800 220px "Sora", sans-serif';
+      fctx.font = '800 220px "Be Vietnam Pro", sans-serif';
       fctx.fillText('TD', 175, 640);
     }
     const fade = fctx.createLinearGradient(0, 650, 0, 810);
@@ -386,7 +386,7 @@ export function createWorkspace(container) {
     fctx.stroke();
 
     fctx.fillStyle = '#f1f7f5';
-    fctx.font = '700 24px "Sora", sans-serif';
+    fctx.font = '700 24px "Be Vietnam Pro", sans-serif';
     fctx.fillText('BUILD / LEARN / REPEAT', 54, 854);
 
     fctx.fillStyle = '#899792';
@@ -459,7 +459,7 @@ export function createWorkspace(container) {
     bctx.fillText('ACCESS :: WEB / DESKTOP / SECURITY / CLOUD', 54, 190);
 
     bctx.fillStyle = '#f1f7f5';
-    bctx.font = '700 44px "Sora", sans-serif';
+    bctx.font = '700 44px "Be Vietnam Pro", sans-serif';
     bctx.fillText('NGUYỄN THANH DUY', 54, 304);
 
     bctx.fillStyle = '#b7c4c0';
@@ -479,7 +479,7 @@ export function createWorkspace(container) {
     for (let r = 0; r < 13; r++) {
       for (let c = 0; c < 13; c++) {
         const corner = (r < 4 && c < 4) || (r < 4 && c > 8) || (r > 8 && c < 4);
-        const hash = ((r * 31 + c * 17 + r * c) % 5) < 2;
+        const hash = (r * 31 + c * 17 + r * c) % 5 < 2;
         if (corner || hash) {
           bctx.fillStyle = corner ? '#00e5c3' : '#f1f7f5';
           bctx.fillRect(qx + 29 + c * cell, qy + 29 + r * cell, cell - 3, cell - 3);
@@ -538,25 +538,25 @@ export function createWorkspace(container) {
     map: frontTex,
     normalMap: cardNormalMap,
     normalScale: new THREE.Vector2(0.05, 0.05),
-    roughness: 0.24,
+    roughness: 0.4,
     metalness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.25,
     transparent: true
   });
-  applyFoilShader(frontMat, 0.85);
+  applyFoilShader(frontMat, 0.35);
 
   const backMat = new THREE.MeshPhysicalMaterial({
     map: backTex,
     normalMap: cardNormalMap,
     normalScale: new THREE.Vector2(0.05, 0.05),
-    roughness: 0.24,
+    roughness: 0.4,
     metalness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
+    clearcoat: 0.45,
+    clearcoatRoughness: 0.25,
     transparent: true
   });
-  applyFoilShader(backMat, 0.72);
+  applyFoilShader(backMat, 0.3);
 
   const frontMesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), frontMat);
   frontMesh.position.z = 0.045;
@@ -570,7 +570,7 @@ export function createWorkspace(container) {
   const glossMat = new THREE.MeshPhysicalMaterial({
     map: glossTex,
     transparent: true,
-    opacity: 0.24,
+    opacity: 0.1,
     roughness: 0.08,
     clearcoat: 1.0,
     clearcoatRoughness: 0.035,
@@ -627,10 +627,16 @@ export function createWorkspace(container) {
   let segRestLen = 0.25;
 
   let frame = 0;
-  let visible = true;
+  let inViewport = true;
+  let isPageVisible = !document.hidden;
+  let contextLost = false;
+  let disposed = false;
+  let visible = inViewport && isPageVisible && !contextLost && !disposed;
   let reduced = false;
   let dragging = false;
+  let forceRender = true;
   let lastTime = 0;
+  let lastRenderTime = 0;
   let scrollProgress = 0;
 
   let baseX = 0;
@@ -679,10 +685,7 @@ export function createWorkspace(container) {
 
   function setPointer(event) {
     const r = container.getBoundingClientRect();
-    pointer.set(
-      ((event.clientX - r.left) / r.width) * 2 - 1,
-      -((event.clientY - r.top) / r.height) * 2 + 1
-    );
+    pointer.set(((event.clientX - r.left) / r.width) * 2 - 1, -((event.clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(pointer, camera);
   }
 
@@ -699,25 +702,26 @@ export function createWorkspace(container) {
 
   function stepVerlet(dt, timeSec) {
     const anchorPos = new THREE.Vector3(baseX, anchorY, -0.06);
-    const gravity = 1.15 * 9.8;
-    const damping = 0.68;
+    const gravity = 0.52 * 9.8;
+    const damping = 1.35;
     const subSteps = 2;
     const subDt = dt / subSteps;
-    const breeze = Math.sin(timeSec * 1.15) * 0.22 + Math.cos(timeSec * 0.72) * 0.14;
+    const breeze = innerWidth < 821 ? 0 : Math.sin(timeSec * 0.75) * 0.14 + Math.cos(timeSec * 0.48) * 0.09;
+    const velKeep = Math.max(0.85, 1 - damping * subDt * 6);
 
     for (let s = 0; s < subSteps; s++) {
       ropePos[0].copy(anchorPos);
       ropePrev[0].copy(anchorPos);
 
       for (let i = 1; i < ropeCount; i++) {
-        const vx = (ropePos[i].x - ropePrev[i].x) * (1 - damping * subDt * 6);
-        const vy = (ropePos[i].y - ropePrev[i].y) * (1 - damping * subDt * 6);
-        const vz = (ropePos[i].z - ropePrev[i].z) * (1 - damping * subDt * 6);
+        const vx = (ropePos[i].x - ropePrev[i].x) * velKeep;
+        const vy = (ropePos[i].y - ropePrev[i].y) * velKeep;
+        const vz = (ropePos[i].z - ropePrev[i].z) * velKeep;
 
         ropePrev[i].copy(ropePos[i]);
-        ropePos[i].x += vx + breeze * 0.0018 * (i / ropeCount);
+        ropePos[i].x += vx + breeze * 0.0012 * (i / ropeCount);
         ropePos[i].y += vy - gravity * subDt * subDt;
-        ropePos[i].z += vz + Math.cos(timeSec * 0.9) * 0.0005;
+        ropePos[i].z += vz + Math.cos(timeSec * 0.65) * 0.0003;
       }
 
       if (dragging) {
@@ -729,11 +733,7 @@ export function createWorkspace(container) {
       for (let iter = 0; iter < 5; iter++) {
         ropePos[0].copy(anchorPos);
         if (dragging) {
-          ropePos[ropeCount - 1].set(
-            baseX + targetDragX,
-            restCardY + targetDragY + height / 2 + 0.45,
-            0.08
-          );
+          ropePos[ropeCount - 1].set(baseX + targetDragX, restCardY + targetDragY + height / 2 + 0.45, 0.08);
         }
         for (let i = 0; i < ropeCount - 1; i++) {
           const a = ropePos[i];
@@ -775,14 +775,7 @@ export function createWorkspace(container) {
         .multiplyScalar(strapHalfWidth);
 
       positions.set(
-        [
-          p.x - side.x,
-          p.y - side.y,
-          p.z - side.z,
-          p.x + side.x,
-          p.y + side.y,
-          p.z + side.z
-        ],
+        [p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z],
         i * 6
       );
     }
@@ -790,9 +783,41 @@ export function createWorkspace(container) {
     strapGeometry.computeVertexNormals();
   }
 
+  function stopLoop() {
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+
+  function syncVisibility() {
+    visible = inViewport && isPageVisible && !contextLost && !disposed;
+    if (!visible) {
+      stopLoop();
+      return;
+    }
+    lastTime = 0;
+    forceRender = true;
+    wake();
+  }
+
   function draw(time) {
     frame = 0;
     if (!visible) return;
+    const activeMotion =
+      dragging ||
+      Math.abs(flipTarget - flipAngle) > 0.002 ||
+      Math.abs(swingVel) > 0.02 ||
+      Math.abs(cardX - baseX) > 0.015;
+
+    const compact = innerWidth < 821;
+    if (!forceRender && !reduced && !activeMotion && time - lastRenderTime < (compact ? 66 : 33)) {
+      wake();
+      return;
+    }
+    forceRender = false;
+    lastRenderTime = time;
+
     const dt = Math.min((time - lastTime) / 1000, 0.035) || 0.016;
     lastTime = time;
     const timeSec = time * 0.001;
@@ -810,31 +835,34 @@ export function createWorkspace(container) {
       stepVerlet(dt, timeSec);
       const bottomNode = ropePos[ropeCount - 1];
       const desiredCardX = dragging ? baseX + targetDragX : bottomNode.x;
-      const desiredCardY = dragging
-        ? restCardY + targetDragY
-        : bottomNode.y - (height / 2 + 0.45);
+      const desiredCardY = dragging ? restCardY + targetDragY : bottomNode.y - (height / 2 + 0.45);
 
-      cardX = THREE.MathUtils.damp(cardX, desiredCardX, dragging ? 26 : 12, dt);
-      cardY = THREE.MathUtils.damp(cardY, desiredCardY, dragging ? 26 : 12, dt);
+      cardX = THREE.MathUtils.damp(cardX, desiredCardX, dragging ? 12 : 5.5, dt);
+      cardY = THREE.MathUtils.damp(cardY, desiredCardY, dragging ? 12 : 5.5, dt);
 
       const ropeVelX = bottomNode.x - ropePrev[ropeCount - 1].x;
-      const swingDrive = -swingAngle * 20 - swingVel * 4.5 + ropeVelX * 14 + Math.sin(timeSec * 1.1) * 0.14;
+      const swingDrive =
+        -swingAngle * 7.5 - swingVel * 4.8 + ropeVelX * 5.5 + (compact ? 0 : Math.sin(timeSec * 0.75) * 0.06);
       swingVel += swingDrive * dt;
-      swingAngle = THREE.MathUtils.clamp(swingAngle + swingVel * dt, -0.45, 0.45);
+      swingAngle = THREE.MathUtils.clamp(swingAngle + swingVel * dt, -0.28, 0.28);
 
-      const flipForce = (flipTarget - flipAngle) * 32 - flipVel * 7.2;
+      const flipForce = (flipTarget - flipAngle) * 14 - flipVel * 6.8;
       flipVel += flipForce * dt;
       flipAngle += flipVel * dt;
 
-      const targetTiltX = dragging ? THREE.MathUtils.clamp(targetDragY * 0.12, -0.2, 0.2) : Math.sin(timeSec * 0.85) * 0.025;
-      tiltX = THREE.MathUtils.damp(tiltX, targetTiltX, 8, dt);
+      const targetTiltX = dragging
+        ? THREE.MathUtils.clamp(targetDragY * 0.07, -0.14, 0.14)
+        : compact
+          ? 0
+          : Math.sin(timeSec * 0.65) * 0.018;
+      tiltX = THREE.MathUtils.damp(tiltX, targetTiltX, 4.5, dt);
     }
 
     card.position.set(cardX, cardY, dragging ? 0.08 : 0);
     card.rotation.set(
       reduced ? 0 : tiltX,
-      (reduced ? 0 : -0.14 + scrollProgress * 0.35 + (cardX - baseX) * 0.04) + flipAngle,
-      reduced ? 0 : THREE.MathUtils.clamp(swingAngle - (cardX - baseX) * 0.05, -0.42, 0.42)
+      (reduced ? 0 : -0.14 + scrollProgress * 0.35 + (cardX - baseX) * 0.03) + flipAngle,
+      reduced ? 0 : THREE.MathUtils.clamp(swingAngle - (cardX - baseX) * 0.035, -0.28, 0.28)
     );
     card.updateMatrixWorld();
 
@@ -844,7 +872,8 @@ export function createWorkspace(container) {
 
     renderer.render(scene, camera);
 
-    if (!reduced) {
+    const ropeMoving = ropePos.some((position, i) => position.distanceToSquared(ropePrev[i]) > 1e-7);
+    if (!reduced && (!compact || activeMotion || ropeMoving)) {
       wake();
     } else if (Math.abs(flipTarget - flipAngle) > 0.002) {
       wake();
@@ -858,8 +887,10 @@ export function createWorkspace(container) {
   }
 
   function resize() {
+    if (disposed) return;
     const { width: w, height: h } = container.getBoundingClientRect();
     if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 821 ? 1.25 : 2));
     camera.aspect = w / h;
     camera.fov = w < 641 ? 42 : 36;
     camera.updateProjectionMatrix();
@@ -875,36 +906,35 @@ export function createWorkspace(container) {
     targetDragY = 0;
     resetRope();
     renderer.setSize(w, h);
+    forceRender = true;
     wake();
   }
 
-  hero.addEventListener(
-    'pointerdown',
-    (event) => {
-      if (event.button !== 0 || event.target.closest('a,button')) return;
-      setPointer(event);
-      const hit = raycaster.intersectObject(card, true).length > 0;
-      if (!hit) return;
+  const onPointerDown = (event) => {
+    if (disposed || event.button !== 0 || event.target.closest('a,button')) return;
+    setPointer(event);
+    const hit = raycaster.intersectObject(card, true).length > 0;
+    if (!hit) return;
 
-      downTime = performance.now();
-      downClientX = event.clientX;
-      downClientY = event.clientY;
-      downOnCard = true;
+    downTime = performance.now();
+    downClientX = event.clientX;
+    downClientY = event.clientY;
+    downOnCard = true;
 
-      if (reduced) return;
+    if (reduced) return;
 
-      raycaster.ray.intersectPlane(dragPlane, hitPoint);
-      grabOffset.copy(hitPoint).sub(card.position);
-      dragging = true;
-      hero.setPointerCapture(event.pointerId);
-      container.classList.add('is-dragging');
-      event.preventDefault();
-      wake();
-    },
-    true
-  );
+    raycaster.ray.intersectPlane(dragPlane, hitPoint);
+    grabOffset.copy(hitPoint).sub(card.position);
+    dragging = true;
+    hero.setPointerCapture(event.pointerId);
+    container.classList.add('is-dragging');
+    event.preventDefault();
+    forceRender = true;
+    wake();
+  };
 
-  hero.addEventListener('pointermove', (event) => {
+  const onPointerMove = (event) => {
+    if (disposed) return;
     setPointer(event);
     if (!dragging) {
       hero.classList.toggle(
@@ -919,66 +949,122 @@ export function createWorkspace(container) {
     const margin = Math.min(1.5, viewWidth * 0.34);
     targetDragX = THREE.MathUtils.clamp(desiredX, -viewWidth / 2 + margin, viewWidth / 2 - margin) - baseX;
     targetDragY = THREE.MathUtils.clamp(hitPoint.y - grabOffset.y - restCardY, -0.75, 0.35);
-    swingVel += (event.movementX || 0) * 0.0012;
+    swingVel += (event.movementX || 0) * 0.00045;
+    forceRender = true;
     wake();
-  });
+  };
 
   function release(event) {
-    const travel = event
-      ? Math.hypot(event.clientX - downClientX, event.clientY - downClientY)
-      : 999;
+    const travel = event ? Math.hypot(event.clientX - downClientX, event.clientY - downClientY) : 999;
     const elapsed = performance.now() - downTime;
 
     if (downOnCard && elapsed < 450 && travel < 6) {
       flipTarget += Math.PI;
+      forceRender = true;
       wake();
     }
     downOnCard = false;
 
     if (!dragging) return;
     dragging = false;
-    swingVel -= targetDragX * 0.9;
+    swingVel -= targetDragX * 0.28;
+    for (let i = 1; i < ropeCount; i++) {
+      ropePrev[i].lerp(ropePos[i], 0.55);
+    }
     targetDragX = 0;
     targetDragY = 0;
     container.classList.remove('is-dragging');
+    forceRender = true;
     wake();
   }
 
-  hero.addEventListener('pointerup', release);
-  hero.addEventListener('pointercancel', release);
-  addEventListener('blur', () => release(null));
+  const onWindowBlur = () => release(null);
 
   const observer = new IntersectionObserver(
     ([entry]) => {
-      visible = entry.isIntersecting && !document.hidden;
-      if (visible) wake();
+      inViewport = entry.isIntersecting;
+      syncVisibility();
     },
     { rootMargin: '100px' }
   );
   observer.observe(container);
 
-  document.addEventListener('visibilitychange', () => {
-    visible = !document.hidden && container.getBoundingClientRect().bottom > 0;
-    if (visible) wake();
-  });
+  const onVisibilityChange = () => {
+    isPageVisible = !document.hidden;
+    syncVisibility();
+  };
 
-  addEventListener('resize', resize);
-  addEventListener(
-    'scroll',
-    () => {
-      scrollProgress = THREE.MathUtils.clamp(scrollY / innerHeight, 0, 1);
-      wake();
-    },
-    { passive: true }
-  );
+  const onScroll = () => {
+    scrollProgress = THREE.MathUtils.clamp(scrollY / innerHeight, 0, 1);
+    forceRender = true;
+    wake();
+  };
 
-  document.addEventListener('avatar-change', (event) => loadAvatar(event.detail));
+  const onAvatarChange = (event) => loadAvatar(event.detail);
 
-  renderer.domElement.addEventListener('webglcontextlost', (event) => {
+  const onContextLost = (event) => {
     event.preventDefault();
+    contextLost = true;
     document.documentElement.classList.add('no-webgl');
-    visible = false;
-  });
+    syncVisibility();
+  };
+
+  const onContextRestored = () => {
+    contextLost = false;
+    document.documentElement.classList.remove('no-webgl');
+    syncVisibility();
+  };
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    stopLoop();
+    observer.disconnect();
+    hero.removeEventListener('pointerdown', onPointerDown, true);
+    hero.removeEventListener('pointermove', onPointerMove);
+    hero.removeEventListener('pointerup', release);
+    hero.removeEventListener('pointercancel', release);
+    removeEventListener('blur', onWindowBlur);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    removeEventListener('resize', resize);
+    removeEventListener('scroll', onScroll);
+    document.removeEventListener('avatar-change', onAvatarChange);
+    renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+    renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+    removeEventListener('pagehide', dispose);
+
+    scene.traverse((obj) => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          for (const key of Object.keys(m)) {
+            const val = m[key];
+            if (val && typeof val.dispose === 'function') {
+              val.dispose();
+            }
+          }
+          m.dispose();
+        }
+      }
+    });
+    envTarget.dispose();
+    renderer.dispose();
+    renderer.domElement.remove();
+  }
+
+  hero.addEventListener('pointerdown', onPointerDown, true);
+  hero.addEventListener('pointermove', onPointerMove);
+  hero.addEventListener('pointerup', release);
+  hero.addEventListener('pointercancel', release);
+  addEventListener('blur', onWindowBlur);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  addEventListener('resize', resize);
+  addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('avatar-change', onAvatarChange);
+  renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+  renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
+  addEventListener('pagehide', dispose);
 
   paintFront();
   paintBack();
@@ -989,7 +1075,9 @@ export function createWorkspace(container) {
     setReduced(value) {
       reduced = value;
       if (value) release(null);
+      forceRender = true;
       wake();
-    }
+    },
+    dispose
   };
 }
