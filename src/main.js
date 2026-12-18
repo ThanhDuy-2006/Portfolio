@@ -1,6 +1,11 @@
+import { inject } from '@vercel/analytics';
 import { installIcons, icon, techIcon } from './icons.js';
 import { initMusicPlayer } from './music.js';
 import { initPreloader } from './preloader.js';
+
+if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+  inject();
+}
 
 installIcons();
 try {
