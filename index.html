@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d0c">
+  <meta name="description" content="Portfolio của Nguyễn Thanh Duy — khám phá các sản phẩm web, desktop, bảo mật và cloud.">
+  <title>Thanh Duy — Personal Portfolio</title>
+  <style>html,body{margin:0;background:#0a0d0c;color:#f1f7f5}.page-loader{position:fixed;inset:0;z-index:9999;background:#020706;overflow:hidden}.page-loader-stage,.page-loader-stack,.page-loader-letter,.page-loader-kicker,.page-loader-year,.page-loader-orbit,.page-loader-ribbon,.page-loader-symbol,.page-loader-signal{opacity:0}.badge-fallback{display:none}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="./src/redesign.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="page-loader-atmosphere">
+      <div class="page-loader-aurora page-loader-aurora--one"></div>
+      <div class="page-loader-aurora page-loader-aurora--two"></div>
+      <div class="page-loader-halo"></div>
+      <div class="page-loader-orbit page-loader-orbit--one"></div>
+      <div class="page-loader-orbit page-loader-orbit--two"></div>
+      <div class="page-loader-ribbon page-loader-ribbon--one"></div>
+      <div class="page-loader-ribbon page-loader-ribbon--two"></div>
+      <span class="page-loader-symbol page-loader-symbol--code">&lt;/&gt;</span>
+      <span class="page-loader-symbol page-loader-symbol--brace">{ }</span>
+      <span class="page-loader-symbol page-loader-symbol--under">_</span>
+      <div class="page-loader-signal"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="page-loader-stage" id="loader-stage">
+      <div class="page-loader-stack" data-stack="js">
+        <div class="page-loader-stack-depth"></div>
+        <div class="page-loader-stack-face"><i></i><span>JS</span></div>
+      </div>
+      <div class="page-loader-stack" data-stack="python">
+        <div class="page-loader-stack-depth"></div>
+        <div class="page-loader-stack-face"><i></i><span>PY</span></div>
+      </div>
+      <div class="page-loader-stack" data-stack="php">
+        <div class="page-loader-stack-depth"></div>
+        <div class="page-loader-stack-face"><i></i><span>PHP</span></div>
+      </div>
+      <div class="page-loader-stack" data-stack="docker">
+        <div class="page-loader-stack-depth"></div>
+        <div class="page-loader-stack-face"><i></i><span>DCK</span></div>
+      </div>
+      <div class="page-loader-stack" data-stack="cloud">
+        <div class="page-loader-stack-depth"></div>
+        <div class="page-loader-stack-face"><i></i><span>CLD</span></div>
+      </div>
+
+      <div class="page-loader-lockup">
+        <div class="page-loader-kicker"><i></i><span>WELCOME TO MY</span><i></i></div>
+        <div class="page-loader-title-wrap">
+          <small class="page-loader-year">2026</small>
+          <div class="page-loader-wordmark" id="loader-wordmark">
+            <span class="page-loader-letter">P</span><span class="page-loader-letter">o</span><span class="page-loader-letter">r</span><span class="page-loader-letter">t</span><span class="page-loader-letter is-serif">f</span><span class="page-loader-letter is-serif">o</span><span class="page-loader-letter is-serif">l</span><span class="page-loader-letter is-serif">i</span><span class="page-loader-letter is-serif">o</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-loader-progress-wrap">
+        <div class="page-loader-progress-meta">
+          <span>LOADING PORTFOLIO</span>
+          <span class="page-loader-percent" id="loader-percent">000</span>
+        </div>
+        <div class="page-loader-bar">
+          <span class="page-loader-bar__fill" id="loader-bar-fill"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--top"></div>
+    <div class="ambient-orb ambient-orb--bottom"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <header id="site-header">
+    <a class="brand" href="#home"><span class="brand-icon">td.</span>Thanh <em>Duy</em></a>
+    <nav id="site-nav" aria-label="Điều hướng chính">
+      <a href="#home" class="active">Trang đầu</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#skills">Kỹ năng</a>
+      <a href="#projects">Dự án</a>
+      <a href="#contact" class="nav-cta">Liên hệ ↗</a>
+    </nav>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="site-nav"></button>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> XIN CHÀO, MÌNH LÀ NGUYỄN</p>
+        <h1>THANH<br><span>DUY</span><i aria-hidden="true">↗</i></h1>
+        <div class="hero-role-wrap">
+          <span class="hero-role-prefix">Một người thích</span>
+          <span class="hero-role-rotator" id="hero-rotator" aria-live="polite">
+            <em class="is-active">xây dựng &amp; khám phá.</em>
+          </span>
+        </div>
+        <p class="intro">Sinh viên Công nghệ thông tin tại UTH. Mình biến những điều tò mò thành sản phẩm — từ website, ứng dụng desktop đến bảo mật và cloud.</p>
+        <div class="hero-meta">
+          <span>TP. Hồ Chí Minh</span>
+          <span>Học qua từng dự án</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#projects">Xem dự án <span>↗</span></a>
+          <a class="button secondary" href="#contact">Kết nối với mình <span>→</span></a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/ThanhDuy-2006" target="_blank" rel="noreferrer" aria-label="GitHub của Thanh Duy">GH</a>
+          <a href="mailto:nguyenthanhduy.mhd@gmail.com" aria-label="Gửi email">@</a>
+          <a href="#about" aria-label="Về Thanh Duy">↘</a>
+        </div>
+      </div>
+
+      <div class="badge-stage">
+        <div class="orbit-grid" aria-hidden="true"></div>
+        <div id="scene" role="img" aria-label="Thẻ cá nhân 3D của Thanh Duy, có thể kéo hoặc bấm để lật mặt sau"></div>
+        <div class="badge-fallback" aria-hidden="true">
+          <img src="./avatar.jpg" alt="">
+          <strong>THANH DUY</strong>
+          <span>BUILD / LEARN / REPEAT</span>
+        </div>
+        <p class="drag-hint"><span>↔</span> KÉO THẺ ĐỂ TƯƠNG TÁC · CLICK ĐỂ LẬT MẶT SAU</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="hero-ticker__track">
+            <span>LOOK</span><i>·</i><span>GRAB</span><i>·</i><span>THE</span><i>·</i><span>CODE</span><i>·</i><span>AND</span><i>·</i><span>BUILD</span><i>·</i><span>SOMETHING</span><i>·</i><span>LEARN</span><i>·</i><span>REPEAT</span><i>·</i>
+            <span>LOOK</span><i>·</i><span>GRAB</span><i>·</i><span>THE</span><i>·</i><span>CODE</span><i>·</i><span>AND</span><i>·</i><span>BUILD</span><i>·</i><span>SOMETHING</span><i>·</i><span>LEARN</span><i>·</i><span>REPEAT</span><i>·</i>
+          </div>
+        </div>
+        <a class="hero-scroll" href="#about">CUỘN ĐỂ KHÁM PHÁ ↓</a>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="section-heading" data-reveal="fade-up">
+        <p class="eyebrow">01 / GIỚI THIỆU</p>
+        <h2>Một chút về <em>mình.</em></h2>
+        <p>Tò mò là điểm bắt đầu. Làm ra sản phẩm là cách mình học.</p>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-copy" data-reveal="fade-right">
+          <p>Mình là <strong>Nguyễn Thanh Duy</strong>, sinh viên ngành Công nghệ thông tin tại Đại học Giao thông Vận tải TP.HCM (UTH).</p>
+          <p>Mình thích tìm hiểu cách một sản phẩm hoạt động: từ giao diện người dùng, các luồng xử lý đến dữ liệu phía sau. Mỗi dự án là dịp để mình thử nghiệm, sửa lỗi và hiểu thêm một điều mới.</p>
+          <p>Ngoài phát triển web, mình còn khám phá ứng dụng desktop, mã hóa dữ liệu, mạng máy tính và hạ tầng cloud. Mình học bằng cách xây dựng những thứ có thể chạy, kiểm tra và cải thiện.</p>
+          <div class="values">
+            <span>✓ Tư duy thiết kế</span>
+            <span>✓ Tự học qua dự án</span>
+            <span>✓ Phối hợp cùng đội nhóm</span>
+          </div>
+        </div>
+
+        <div class="portrait-area" id="portrait-area" data-reveal="zoom-in" tabindex="0" role="button" aria-label="Di chuột hoặc chạm để soi lớp màu ảnh đại diện">
+          <div class="portrait-orbit" aria-hidden="true"></div>
+          <span class="portrait-coord portrait-coord--tl" aria-hidden="true">01 / 04</span>
+          <span class="portrait-coord portrait-coord--br" aria-hidden="true">+ 10° 46′ N</span>
+
+          <div class="portrait">
+            <span class="portrait-monogram" aria-hidden="true">TD</span>
+            <img id="avatar" class="portrait-base" src="./avatar.jpg" alt="Ảnh đại diện Nguyễn Thanh Duy" width="360" height="360" loading="lazy">
+            <img class="portrait-xray" src="./avatar.jpg" alt="" aria-hidden="true" width="360" height="360" loading="lazy">
+          </div>
+
+          <div class="portrait-cursor" id="portrait-cursor" aria-hidden="true"><span>X-RAY</span></div>
+          <span class="portrait-label">&lt;/&gt; build / learn / repeat</span>
+          <span class="portrait-label top"><span class="dot"></span> ALWAYS CURIOUS</span>
+        </div>
+      </div>
+
+      <div class="journey" data-reveal="fade-up">
+        <div class="journey-title">
+          <p class="eyebrow">MY LEARNING PATH</p>
+          <h3>Từng bước, từng sản phẩm.</h3>
+        </div>
+        <svg id="journey-path" class="journey-path" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M250 110 C820 80 180 310 750 295 S180 495 750 520"/>
+        </svg>
+
+        <article class="journey-card" data-step="01" data-reveal="clip-up">
+          <div class="journey-card__top">
+            <span class="node-icon">&lt;/&gt;</span>
+            <small>01 / NỀN TẢNG</small>
+          </div>
+          <h4>Giao diện &amp; lập trình web</h4>
+          <p>HTML, CSS, JavaScript — học cách biến một ý tưởng thành giao diện rõ ràng và có phản hồi.</p>
+        </article>
+
+        <article class="journey-card" data-step="02" data-reveal="clip-up" style="--reveal-delay: 80ms">
+          <div class="journey-card__top">
+            <span class="node-icon">{ }</span>
+            <small>02 / XÂY DỰNG</small>
+          </div>
+          <h4>Ứng dụng &amp; dữ liệu</h4>
+          <p>PHP, MySQL, SQL và Python — kết nối chức năng, luồng nghiệp vụ, dữ liệu và trải nghiệm.</p>
+        </article>
+
+        <article class="journey-card" data-step="03" data-reveal="clip-up" style="--reveal-delay: 140ms">
+          <div class="journey-card__top">
+            <span class="node-icon">⌘</span>
+            <small>03 / KHÁM PHÁ</small>
+          </div>
+          <h4>Bảo mật &amp; hệ thống</h4>
+          <p>Mã hóa AES-GCM, mạng máy tính TCP và hạ tầng cloud — hiểu sâu hơn phía sau sản phẩm.</p>
+        </article>
+
+        <article class="journey-card" data-step="04" data-reveal="clip-up" style="--reveal-delay: 200ms">
+          <div class="journey-card__top">
+            <span class="node-icon">↗</span>
+            <small>04 / TIẾP TỤC</small>
+          </div>
+          <h4>Học bằng cách làm</h4>
+          <p>Thử công nghệ mới, làm dự án thực tế, kiểm tra kỹ và cải thiện qua từng phiên bản.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills">
+      <div class="section-heading" data-reveal="fade-up">
+        <p class="eyebrow">02 / MY TOOLKIT</p>
+        <h2>Những mảnh ghép <em>công nghệ.</em></h2>
+        <p>Công cụ khác nhau, cùng một mục tiêu: giải quyết vấn đề.</p>
+      </div>
+
+      <div class="tech-network" data-reveal="fade-up">
+        <svg id="connections" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tech-cable-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00e5c3" stop-opacity="0.25"/>
+              <stop offset="50%" stop-color="#63f6dc" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#a998ff" stop-opacity="0.65"/>
+            </linearGradient>
+            <filter id="tech-cable-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <g id="connection-lines"></g>
+        </svg>
+
+        <div class="tech-hub" aria-hidden="true">
+          <span>&lt;/&gt;</span>
+          <strong>TECH<br>STACK</strong>
+          <small>THANH DUY</small>
+        </div>
+        <div class="tech-column" id="tech-left"></div>
+        <div class="tech-column" id="tech-right"></div>
+      </div>
+
+      <div class="skill-note" data-reveal="fade-up">
+        <span>AI &amp; WORKFLOW</span>
+        <p>Dùng công cụ AI để hỗ trợ nghiên cứu, lập trình và kiểm tra. Kết hợp tư duy thuật toán, tài liệu kỹ thuật và Git để làm việc có cấu trúc.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="section-heading" data-reveal="fade-up">
+        <p class="eyebrow">03 / DỰ ÁN TIÊU BIỂU</p>
+        <h2>Ý tưởng thành <em>sản phẩm.</em></h2>
+        <p>Từ bài tập đầu tiên đến những thử nghiệm mới. Mỗi repo là một phần trong hành trình.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Lọc dự án"></div>
+      <p class="results" role="status" aria-live="polite"></p>
+      <div id="project-grid" class="project-grid"></div>
+      <a class="all-github" href="https://github.com/ThanhDuy-2006?tab=repositories" target="_blank" rel="noreferrer">
+        Khám phá thêm trên GitHub <span>↗</span>
+      </a>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="contact-box" data-reveal="fade-up">
+        <div class="contact-head">
+          <div>
+            <p class="eyebrow">04 / LIÊN HỆ</p>
+            <h2>Một ý tưởng mới?<br>Bắt đầu bằng <em>lời chào.</em></h2>
+            <p>Cùng nói về công nghệ, chia sẻ điều vừa học được,<br>hoặc thử xây dựng một thứ thú vị.</p>
+          </div>
+          <span class="contact-badge">02 CHANNELS</span>
+        </div>
+
+        <div class="contact-links">
+          <div class="contact-card">
+            <a class="contact-card__link" href="mailto:nguyenthanhduy.mhd@gmail.com">
+              <span class="node-icon">@</span>
+              <span><strong>Email</strong><small>nguyenthanhduy.mhd@gmail.com</small></span>
+              <i>↗</i>
+            </a>
+            <button type="button" class="copy-btn" id="copy-email" data-copy="nguyenthanhduy.mhd@gmail.com" aria-label="Sao chép địa chỉ email">
+              Sao chép
+            </button>
+          </div>
+
+          <div class="contact-card">
+            <a class="contact-card__link" href="https://github.com/ThanhDuy-2006" target="_blank" rel="noreferrer">
+              <span class="node-icon">GH</span>
+              <span><strong>GitHub</strong><small>ThanhDuy-2006</small></span>
+              <i>↗</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-icon">td.</span>Thanh <em>Duy.</em></a>
+    <span>© 2026 NGUYỄN THANH DUY · ĐƯỢC XÂY DỰNG BẰNG SỰ TÒ MÒ.</span>
+    <a class="footer-top" href="#home" aria-label="Lên đầu trang">↑</a>
+  </footer>
+
+  <div class="scene-controls">
+    <span id="scene-status">PERSONAL SPACE</span>
+    <button id="motion" type="button" aria-pressed="false">Giảm chuyển động</button>
+  </div>
+
+  <div id="project-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Đóng chi tiết dự án">✕</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modal-meta"></p>
+        <h3 id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+        <div class="tags" id="modal-tags"></div>
+        <div class="modal-actions">
+          <a id="modal-repo" class="button primary" href="#" target="_blank" rel="noreferrer">Xem repository <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
