@@ -13,6 +13,6 @@ Không gian giới thiệu cá nhân và tổng hợp các dự án về web, �
 
 ## Liên kết
 
-- **Website**: https://thanhduy-2006.github.io/Portfolio/
+- **Website**: [thanhduynt06.vercel.app](https://thanhduynt06.vercel.app/)
 - **GitHub**: https://github.com/ThanhDuy-2006
 - **Email**: nguyenthanhduy.mhd@gmail.com
